@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Arena Bracket: Organizer Turnamen Mobile Legends</title><meta name="claude:search" content="Aplikasi organizer turnamen Mobile Legends. Daftarkan tim, buat bracket single elimination atau round robin, isi skor, atur jadwal, lihat klasemen dan juara. Jumlah tim ganjil memakai babak play-in sehingga tidak ada tim tanpa lawan. Tampilan gelap bergaya esports, mirip tournament bracket maker."><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#f1f3fb;--card:#fff;--tx:#10152d;--mut:#667091;--line:#d3d9ee;--acc:#c98600;--ac2:#5b3df5;--hl:#ecefff;--ok:#0f9e68;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#090d1e;--card:#121935;--tx:#eef1ff;--mut:#8e99c6;--line:#262f58;--acc:#ffc43d;--ac2:#8b6cff;--hl:#1a2350;--ok:#34d399}}
+:root[data-theme=dark]{--bg:#090d1e;--card:#121935;--tx:#eef1ff;--mut:#8e99c6;--line:#262f58;--acc:#ffc43d;--ac2:#8b6cff;--hl:#1a2350;--ok:#34d399}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--ac2) 28%,transparent),transparent),radial-gradient(600px 300px at 0 0,color-mix(in srgb,var(--acc) 14%,transparent),transparent),var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h3,h4,.lg,.big{font-family:Rajdhani,"Segoe UI",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px}.lg{font-size:22px;font-weight:700;letter-spacing:.5px}.lg b{color:var(--acc)}
+h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin:14px 0 6px;font-weight:700;background:linear-gradient(90deg,var(--tx) 45%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{background:var(--hl);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--mut)}
+.stats{display:flex;gap:10px;margin:14px 0 8px}.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--mut);font-size:13px}.stats div{border-top:3px solid var(--ac2)}.stats div:nth-child(2){border-top-color:var(--acc)}.stats div:nth-child(3){border-top-color:var(--ok)}.stats b{display:block;font:700 28px Rajdhani,system-ui;color:var(--tx)}
+.pb{height:8px;background:var(--hl);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--acc));transition:width .5s}
+.champ{margin:14px 0 0;padding:16px;border-radius:18px;text-align:center;background:linear-gradient(135deg,var(--acc),#ff7a3d);color:#1b1200;font:700 26px Rajdhani,system-ui;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.8);opacity:0}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);margin-top:12px}nav .w{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 12px 9px;font:600 15px system-ui;cursor:pointer}nav button.on{color:var(--tx);border-color:var(--acc)}
+main{padding:16px 0 80px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}.c h3{margin:0 0 10px;font-size:21px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;margin-bottom:8px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:0;padding:10px 14px;background:var(--ac2);color:#fff;font-weight:600}button.g{background:var(--hl);color:var(--tx);border:1px solid var(--line)}
+.big{width:100%;font-size:22px;padding:12px;background:linear-gradient(90deg,var(--ac2),#c24bff);letter-spacing:.5px}
+.ra{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}details{margin:4px 0 8px}summary{cursor:pointer;color:var(--mut)}
+.tm{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.tm:first-of-type{border-top:0}.tm .e{font-size:22px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--ac2),var(--acc));flex:none}.tm small{display:block;color:var(--mut)}.tm .s{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mut)}.x{padding:4px 9px;background:none;color:var(--mut);border:1px solid var(--line)}
+.br{display:flex;gap:30px;overflow-x:auto;align-items:stretch;padding:4px 2px 14px}.col{display:flex;flex-direction:column;min-width:210px}.col h4{margin:0 0 8px;font-size:18px;color:var(--acc)}.ms{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:14px}
+.m{transition:transform .15s,border-color .15s,box-shadow .15s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}.m.nb{cursor:default;opacity:.8}.col:not(:last-child) .m::after{content:"";position:absolute;right:-16px;top:50%;width:16px;border-top:2px solid var(--line)}
+.tr{display:flex;justify-content:space-between;gap:8px;padding:9px 11px}.tr+.tr{border-top:1px solid var(--line)}.tr.w{background:var(--hl);font-weight:700;box-shadow:inset 3px 0 var(--acc)}.tr.l{opacity:.55}.m:not(.nb):hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 8px 24px color-mix(in srgb,var(--ac2) 30%,transparent)}.ph{color:var(--mut);font-style:italic}.ph4{margin:6px 0 10px;font-size:19px;color:var(--acc)}.pi{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-bottom:20px}.tr b{font-family:Rajdhani,system-ui;font-size:18px}.m small{display:block;padding:3px 11px;background:var(--hl);color:var(--mut);font-size:12px}
+.row{padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);cursor:pointer}.row small{color:var(--mut);display:block}.row div{display:flex;justify-content:space-between;gap:8px;margin-top:3px}.row b{color:var(--acc);font-family:Rajdhani,system-ui;font-size:20px}
+.f{display:flex;gap:6px;margin-bottom:12px}.f button.on{background:var(--ac2);color:#fff}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:13px}td:nth-child(2),th:nth-child(2){text-align:left}tr.t1 td{color:var(--acc);font-weight:700}
+.em{text-align:center;color:var(--mut);padding:40px 10px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--tx);width:min(92vw,420px);padding:18px}dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}dialog[open]{animation:pop .25s}dialog h3{margin:0}
+.sc{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin:12px 0}.sc input{text-align:center;font-size:24px;font-family:Rajdhani,system-ui;margin:4px 0}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;opacity:0;transition:.25s;z-index:30;pointer-events:none;font-size:14px}#ts.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="w"><div class="top"><span class="lg">Arena <b>Bracket</b></span><button class="g" id="th" aria-label="Ganti tema">🌓</button></div><div id="hero"></div></div>
+<nav><div class="w" id="nav"></div></nav><div class="w"><main id="v"></main></div>
+<dialog id="dl"><div id="mb"></div></dialog><div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),E=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EM=['🐉','🦅','🐯','🐺','⚡','🔥','🐍','🌲','🦂','🦁','🐻','💀'];
+const D=()=>({name:'Turnamen Mobile Legends',prize:'',fmt:'se',bo:1,boF:3,teams:[],m:[],tab:'teams',f:'all',nid:0});
+let S=D(),cur=0,ck=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem('mlb')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mlb',JSON.stringify(S))}catch(e){}render()};
+const toast=t=>{const x=$('#ts');x.textContent=t;x.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>x.className='',2400)};
+const cf=(k,f)=>{if(ck==k){ck=null;f()}else{ck=k;toast('Tekan sekali lagi untuk konfirmasi');setTimeout(()=>ck=null,3000)}};
+const T=id=>S.teams.find(t=>t.id==id),M=(r,i)=>S.m.find(m=>m.r==r&&m.i==i);
+const R=()=>S.fmt=='se'&&S.m.length?Math.max(...S.m.map(m=>m.r))+1:0;
+const bye=()=>false;
+const res=x=>x&&typeof x=='object'?win(M(x.r,x.i)):x??null;
+const side=m=>[res(m.a),res(m.b)];
+function win(m){if(!m)return null;const[a,b]=side(m);return a!=null&&b!=null&&m.sa!=null&&m.sb!=null&&m.sa!=m.sb?(m.sa>m.sb?a:b):null}
+const rn=m=>{if(S.fmt=='rr')return'Match '+(m.i+1);if(S.pi&&m.r==0)return'Play-in';const d=R()-m.r;return d==1?'Final':d==2?'Semi final':d==3?'Perempat final':'Babak '+(m.r+(S.pi?0:1))};
+const ph=x=>{if(!x||typeof x!='object')return'Menunggu tim';const s=M(x.r,x.i),c=S.m.filter(y=>y.r==x.r).length;return'Pemenang '+rn(s)+(c>1?' '+(x.i+1):'')};
+const fmtT=t=>t?new Date(t).toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Belum dijadwalkan';
+function gen(){const ts=S.teams.map(t=>t.id),n0=ts.length;S.m=[];S.pi=0;
+if(S.fmt=='rr'){let k=0;for(let x=0;x<n0;x++)for(let y=x+1;y<n0;y++)S.m.push({r:0,i:k++,a:ts[x],b:ts[y],bo:S.bo})}
+else{let n=2;while(n*2<=n0)n*=2;const x=n0-n,k0=n-x;S.pi=x>0;let sd=[1,2];while(sd.length<n){const L=sd.length*2;sd=sd.flatMap(s=>[s,L+1-s])}const sl=s=>s<=k0?ts[s-1]:{r:0,i:s-k0-1};for(let k=0;k<x;k++)S.m.push({r:0,i:k,a:ts[k0+k],b:ts[n0-1-k],bo:S.bo});const o=x?1:0;
+const q=Math.log2(n);for(let j=0;j<q;j++)for(let i=0;i<n/2**(j+1);i++)S.m.push({r:j+o,i,a:j?{r:j+o-1,i:2*i}:sl(sd[2*i]),b:j?{r:j+o-1,i:2*i+1}:sl(sd[2*i+1]),bo:j==q-1?S.boF:S.bo})}}
+function stand(){const o={};S.teams.forEach(t=>o[t.id]={t,w:0,l:0,gd:0,p:0});S.m.forEach(m=>{if(m.sa==null||m.sb==null||m.sa==m.sb)return;const w=m.sa>m.sb,A=o[m.a],B=o[m.b];(w?A:B).w++;(w?B:A).l++;(w?A:B).p+=3;A.gd+=m.sa-m.sb;B.gd+=m.sb-m.sa});return Object.values(o).sort((x,y)=>y.p-x.p||y.gd-x.gd)}
+function champ(){if(!S.m.length)return null;if(S.fmt=='se')return win(M(R()-1,0));return S.m.every(m=>win(m)!=null)?stand()[0].t.id:null}
+const addTeam=(n,p)=>{S.teams.push({id:++S.nid,n,p,e:EM[S.teams.length%EM.length]});S.m=[]};
+function addT(e){e.preventDefault();addTeam($('#tn').value.trim(),$('#tp').value.trim());save();$('#tn').focus();return false}
+function bulk(){const L=$('#bk').value.split('\n').map(s=>s.trim()).filter(Boolean);L.forEach(l=>{const[n,p]=l.split('|');addTeam(n.trim(),(p||'').trim())});if(L.length)save()}
+function demo(){['Naga Hitam','Elang Merah','Macan Petir','Serigala Es','Badai Biru','Phoenix ID','Kobra Emas','Rimba Squad'].forEach(n=>addTeam(n,'Pemain 1, Pemain 2, Pemain 3, Pemain 4, Pemain 5'));save()}
+function shuf(){for(let i=S.teams.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[S.teams[i],S.teams[j]]=[S.teams[j],S.teams[i]]}S.m=[];save();toast('Urutan seed diacak')}
+function del(id){S.teams=S.teams.filter(t=>t.id!=id);S.m=[];save()}
+function mk(){if(S.teams.length<2)return toast('Minimal 2 tim');gen();S.tab='bracket';save()}
+function ubo(){const q=R();S.m.forEach(m=>m.bo=S.fmt=='se'&&m.r==q-1?S.boF:S.bo);save()}
+function op(i){cur=i;const m=S.m[i],[a,b]=side(m),A=T(a),B=T(b);if(!A||!B)return;
+$('#mb').innerHTML=`<h3>${rn(m)}</h3><small style="color:var(--mut)">Best of ${m.bo}, tim dengan skor lebih tinggi menang</small><div class="sc"><div><label>${A.e} ${E(A.n)}</label><input id="sa" type="number" min="0" inputmode="numeric" value="${m.sa??''}"></div><b style="padding-bottom:16px">vs</b><div><label>${B.e} ${E(B.n)}</label><input id="sb" type="number" min="0" inputmode="numeric" value="${m.sb??''}"></div></div><label>Jadwal main</label><input id="tm" type="datetime-local" value="${m.t||''}"><div class="ra"><button onclick="sv()">Simpan hasil</button><button class="g" onclick="clm()">Hapus skor</button><button class="g" onclick="$('#dl').close()">Tutup</button></div>`;$('#dl').showModal()}
+function up(m,f){const w=win(m);f();if(win(m)!=w&&S.fmt=='se'){let c=m,x;while(x=S.m.find(y=>[y.a,y.b].some(s=>s&&s.r==c.r&&s.i==c.i))){x.sa=x.sb=null;c=x}}}
+function sv(){const m=S.m[cur],v=k=>{const x=$(k).value;return x===''?null:Math.max(0,+x)},a=v('#sa'),b=v('#sb');
+if((a==null)!=(b==null)||(a!=null&&a==b))return toast('Isi kedua skor, tidak boleh seri');
+up(m,()=>{m.sa=a;m.sb=b});m.t=$('#tm').value;$('#dl').close();save();if(champ()!=null)toast('Turnamen selesai, selamat untuk juara!')}
+function clm(){const m=S.m[cur];up(m,()=>{m.sa=m.sb=null});$('#dl').close();save()}
+const nm=id=>{const t=T(id);return t?t.e+' '+E(t.n):'TBD'};
+const V={
+teams(){return `<section class="c"><h3>Tambah tim</h3><form onsubmit="return addT(event)"><input id="tn" placeholder="Nama tim" required><input id="tp" placeholder="Pemain, pisahkan dengan koma (opsional)"><button>Tambah tim</button></form><details><summary>Tambah banyak tim sekaligus</summary><textarea id="bk" rows="4" placeholder="Satu tim per baris:&#10;Nama Tim | pemain1, pemain2, pemain3"></textarea><button class="g" onclick="bulk()">Tambahkan semua</button></details><div class="ra"><button class="g" onclick="demo()">✨ Isi 8 tim contoh</button><button class="g" onclick="shuf()">🔀 Acak seed</button><button class="g" onclick="cf('ct',()=>{S.teams=[];S.m=[];save()})">Hapus semua</button></div></section>
+<section class="c"><h3>Daftar tim (${S.teams.length})</h3>${S.fmt=='se'&&S.teams.length>2&&(S.teams.length&(S.teams.length-1))?`<p style="color:var(--mut);font-size:13px;margin:0 0 8px">Jumlah tim bukan 4, 8, atau 16, jadi tim seed bawah main babak play-in dulu. Tidak ada tim tanpa lawan.</p>`:''}${S.teams.length?S.teams.map((t,i)=>`<div class="tm"><span class="e">${t.e}</span><div><b>${E(t.n)}</b><small>${E(t.p)||'Pemain belum diisi'}</small></div><span class="s">Seed ${i+1}<button class="x" onclick="del(${t.id})" aria-label="Hapus">✕</button></span></div>`).join(''):'<div class="em">Belum ada tim. Tambahkan tim di atas atau pakai tim contoh.</div>'}</section><button class="big" onclick="mk()">🚀 Buat bracket</button>`},
+bracket(){if(!S.m.length)return`<div class="em">Bracket belum dibuat.<br><br><button onclick="S.tab='teams';render()">Daftarkan tim dulu</button></div>`;
+const card=m=>{const[a,b]=side(m),w=win(m),ok=a!=null&&b!=null,row=(id,s,x)=>`<div class="tr ${w!=null&&w==id?'w':w!=null?'l':''}"><span class="${id==null?'ph':''}">${id!=null?nm(id):ph(x)}</span><b>${s??''}</b></div>`;
+return`<div class="m ${ok?'':'nb'}" ${ok?`onclick="op(${S.m.indexOf(m)})"`:''}>${row(a,m.sa,m.a)}${row(b,m.sb,m.b)}<small>#${m.i+1} | ${m.t?fmtT(m.t):'Best of '+m.bo}</small></div>`};
+if(S.fmt=='rr')return`<div class="ms" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${S.m.map(card).join('')}</div>`;
+let h=S.pi?`<h4 class="ph4">Play-in: tim seed bawah main dulu agar semua punya lawan</h4><div class="pi">${S.m.filter(m=>m.r==0).map(card).join('')}</div><h4 class="ph4">Bracket utama</h4>`:'';h+='<div class="br">';for(let r=S.pi?1:0;r<R();r++){const L=S.m.filter(m=>m.r==r).sort((x,y)=>x.i-y.i);h+=`<div class="col"><h4>${rn(L[0])}</h4><div class="ms">${L.map(card).join('')}</div></div>`}return h+'</div><p style="color:var(--mut);font-size:13px">Ketuk pertandingan untuk mengisi skor. Pemenang otomatis maju ke babak berikutnya.</p>'},
+sch(){const L=S.m.filter(m=>{const[a,b]=side(m);return a!=null&&b!=null}).filter(m=>S.f=='all'||(S.f=='done')==(win(m)!=null)).sort((x,y)=>(x.t||'9').localeCompare(y.t||'9')||x.r-y.r||x.i-y.i);
+return`<div class="f">${[['all','Semua'],['todo','Belum main'],['done','Selesai']].map(([k,l])=>`<button class="g ${S.f==k?'on':''}" onclick="S.f='${k}';save()">${l}</button>`).join('')}</div>${L.length?L.map(m=>{const[a,b]=side(m);return`<div class="row" onclick="op(${S.m.indexOf(m)})"><small>${fmtT(m.t)} | ${rn(m)} | Best of ${m.bo}</small><div><span>${nm(a)}</span><b>${m.sa??'-'} : ${m.sb??'-'}</b><span>${nm(b)}</span></div></div>`}).join(''):'<div class="em">Tidak ada pertandingan di sini.</div>'}`},
+st(){return`<section class="c"><h3>Klasemen</h3><table><tr><th>#</th><th>Tim</th><th>Main</th><th>M</th><th>K</th><th>Selisih</th><th>Poin</th></tr>${stand().map((x,i)=>`<tr class="${i?'':'t1'}"><td>${i+1}</td><td>${nm(x.t.id)}</td><td>${x.w+x.l}</td><td>${x.w}</td><td>${x.l}</td><td>${x.gd>0?'+':''}${x.gd}</td><td>${x.p}</td></tr>`).join('')}</table><p style="color:var(--mut);font-size:13px">Menang bernilai 3 poin. Urutan ditentukan poin, lalu selisih game.</p></section>`},
+set(){const so=(v,k)=>[1,3,5,7].map(n=>`<option ${n==v?'selected':''} value="${n}">Best of ${n}</option>`).join('');
+return`<section class="c"><h3>Pengaturan turnamen</h3><label>Nama turnamen</label><input value="${E(S.name)}" onchange="S.name=this.value;save()"><label>Total hadiah (opsional)</label><input value="${E(S.prize)}" placeholder="Rp 5.000.000" onchange="S.prize=this.value;save()"><label>Format</label><select onchange="S.fmt=this.value;S.m=[];save();toast('Format diubah, buat bracket ulang')"><option value="se" ${S.fmt=='se'?'selected':''}>Single elimination (gugur)</option><option value="rr" ${S.fmt=='rr'?'selected':''}>Round robin (liga)</option></select><label>Format pertandingan biasa</label><select onchange="S.bo=+this.value;ubo()">${so(S.bo)}</select><label>Format final (single elimination)</label><select onchange="S.boF=+this.value;ubo()">${so(S.boF)}</select></section>
+<section class="c"><h3>Cadangkan dan pindahkan data</h3><textarea id="dj" rows="4" placeholder="Hasil ekspor muncul di sini. Tempel data untuk impor."></textarea><div class="ra"><button class="g" onclick="$('#dj').value=JSON.stringify(S);$('#dj').select();try{navigator.clipboard.writeText($('#dj').value);toast('Data disalin')}catch(e){}">Ekspor data</button><button class="g" onclick="try{const o=JSON.parse($('#dj').value);if(!Array.isArray(o.teams))throw 0;S=Object.assign(D(),o);save();toast('Data dimuat')}catch(e){toast('Data tidak valid')}">Impor data</button><button class="g" onclick="cf('rs',()=>{S=D();save()})">Reset semua</button></div><p style="color:var(--mut);font-size:13px">Data tersimpan otomatis di browser ini. Untuk pindah perangkat, ekspor lalu impor.</p></section>`}};
+function render(){document.documentElement.dataset.theme=S.th||'';
+const tabs=[['teams','👥 Tim'],['bracket','🏆 Bracket'],['sch','📅 Jadwal'],...(S.fmt=='rr'?[['st','📊 Klasemen']]:[]),['set','⚙️ Atur']];
+if(!tabs.some(t=>t[0]==S.tab))S.tab='bracket';
+const real=S.m.filter(m=>!bye(m)),dn=real.filter(m=>win(m)!=null).length,pc=real.length?Math.round(dn/real.length*100):0,c=champ();
+$('#hero').innerHTML=`<h1>${E(S.name)}</h1><div class="chips"><span>Mobile Legends: Bang Bang</span><span>${S.fmt=='se'?'Single elimination':'Round robin'}</span>${S.prize?`<span>💰 ${E(S.prize)}</span>`:''}</div><div class="stats"><div><b>${S.teams.length}</b>Tim</div><div><b>${dn}/${real.length}</b>Match selesai</div><div><b>${pc}%</b>Progres</div></div><div class="pb"><i style="width:${pc}%"></i></div>${c!=null?`<div class="champ">🏆 Juara: ${nm(c)}</div>`:''}`;
+$('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${S.tab==k?'on':''}" onclick="S.tab='${k}';save()">${l}</button>`).join('');
+$('#v').innerHTML=V[S.tab]()}
+if(S.v!=2){S.v=2;if(S.m.length)gen()}
+$('#th').onclick=()=>{const d=matchMedia('(prefers-color-scheme:dark)').matches,cu=S.th||(d?'dark':'light');S.th=cu=='dark'?'light':'dark';save()};
+render();
+</script></body></html>
